@@ -19,6 +19,18 @@ if (!GAME_URL || !GAME_URL.startsWith('https://')) throw new Error('GAME_URL м�
 const app = express();
 app.get('/health', (_req, res) => res.send('ok'));
 app.get(['/', '/index.html'], (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+
+// Картинки й музика гри: адреса /_blob/<id> віддає файл із корня репозиторію за картою art-map.json
+const ART = JSON.parse(require('fs').readFileSync(path.join(__dirname, 'art-map.json'), 'utf-8'));
+const TYPES = { webp: 'image/webp', webm: 'video/webm' };
+app.get('/_blob/:id', (req, res) => {
+  const file = ART[req.params.id];
+  if (!file) return res.status(404).send('not found');
+  const ext = file.split('.').pop();
+  res.type(TYPES[ext] || 'application/octet-stream');
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.sendFile(path.join(__dirname, file), (err) => { if (err && !res.headersSent) res.status(404).end(); });
+});
 app.listen(PORT, () => console.log(`Гра на порту ${PORT}`));
 
 // 2) Бот: кнопка відкриває гру всередині Telegram
