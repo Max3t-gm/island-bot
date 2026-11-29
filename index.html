@@ -2048,4 +2048,8 @@ const _rRows=render;render=function(){_rRows();const b=document.getElementById('
     a.querySelectorAll('img,svg').forEach(im=>{im.style.setProperty('width','14px','important');im.style.setProperty('height','14px','important')});
   });
 }}
+/* ===== v-layout-10: ресурси з колодою — над вікнами гравців; іконки вартості в кнопках не вилазять ===== */
+{const _rHandPos=render;render=function(){_rHandPos();const app=document.getElementById('app'),h=document.getElementById('hand'),sc=document.getElementById('score');if(app&&h&&sc&&h.parentNode===app&&h.nextElementSibling!==sc){app.insertBefore(h,sc)}};
+const st=document.createElement('style');st.textContent=`#btns .act img,#btns .act svg{width:12px!important;height:12px!important;max-width:12px!important;max-height:12px!important}`;document.head.appendChild(st);
+const _rBtnH=render;render=function(){_rBtnH();const b=document.getElementById('btns');if(!b)return;b.querySelectorAll(':scope > .act').forEach(a=>{a.style.setProperty('height','52px','important');a.style.setProperty('min-height','52px','important');a.style.setProperty('max-height','52px','important');a.querySelectorAll('img,svg').forEach(im=>{im.style.setProperty('width','12px','important');im.style.setProperty('height','12px','important')})})}}
 </script></body></html>
