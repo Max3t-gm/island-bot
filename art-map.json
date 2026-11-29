@@ -40,12 +40,6 @@
  "86b10f774280977c0222a22dc377e20e": "lose_frame.webp",
  "475cbd4ae419a5a944e8385c3953a5e9": "decision_frame.webp",
  "acb672a095f8ab10c7d5cf56d70d4c81": "settings_frame.webp",
- "79feb4e0141d7b52c9586b420e4dcb7e": "frame_top.webp",
- "d16bb483f0b6a124df9568d9d6e39d68": "frame_top.webp",
- "bed59abec95998f40e6763eaf1101a8d": "frame_mid.webp",
- "204306c7742e5737a08807cf28b42a95": "frame_bot.webp",
- "aefc06e44edd1b89509a2ec4ba6bef68": "f2_bot.webp",
- "c6e5bfe8e873a826b3a7214b420568f5": "f2_top.webp",
  "5e9beeb71bee6f3c09d2beb1019bbf11": "title_bg.webp",
  "fc93362c900459760cac3d40105f9740": "game_bg.webp",
  "3f793262d8eb7b3aeb7bac85e3d0dbfd": "bg_teal.webp",
@@ -68,5 +62,8 @@
  "d99ce53c21dd6591b712a8f9f2168a5b": "m_Tide_at_the_Table.webm",
  "8d4070cd563ed71fed3bc34679280ace": "m_The_Fair_s_Pulse.webm",
  "7a28c164f1c004505ea995d512453dae": "m_Coin_and_Cittern.webm",
- "b38de2831c35eabcfde0233deb1aca01": "m_Coin_and_Cittern__1_.webm"
+ "b38de2831c35eabcfde0233deb1aca01": "m_Coin_and_Cittern__1_.webm",
+ "79feb4e0141d7b52c9586b420e4dcb7e": "f2_top.webp",
+ "aefc06e44edd1b89509a2ec4ba6bef68": "f2_tile.webp",
+ "c6e5bfe8e873a826b3a7214b420568f5": "f2_bot.webp"
 }
