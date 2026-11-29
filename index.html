@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='збірка 29.11 01:50';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='збірка 29.11 19:50 (фішки над гравцями)';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2062,4 +2062,16 @@ const _rBtnH=render;render=function(){_rBtnH();const b=document.getElementById('
   if(ref.nextElementSibling!==sc)app.insertBefore(sc,ref.nextSibling);ref=sc;
   if(ref.nextElementSibling!==b)app.insertBefore(b,ref.nextSibling);ref=b;
   if(ref.nextElementSibling!==h)app.insertBefore(h,ref.nextSibling);}}
+/* ===== v-layout-13: фішки (колода) — над вікнами гравців; порядок підтримується після кожного оновлення ===== */
+{const reorder=()=>{const app=document.getElementById('app'),bd=document.getElementById('board'),sc=document.getElementById('score'),b=document.getElementById('btns'),e=document.getElementById('ext'),h=document.getElementById('hand');if(!app||!bd||!sc||!b||!h)return;
+  let ref=bd;
+  if(e){if(ref.nextElementSibling!==e)app.insertBefore(e,ref.nextSibling);ref=e}
+  if(ref.nextElementSibling!==sc)app.insertBefore(sc,ref.nextSibling);ref=sc;
+  if(ref.nextElementSibling!==b)app.insertBefore(b,ref.nextSibling);ref=b;
+  if(ref.nextElementSibling!==h)app.insertBefore(h,ref.nextSibling);};
+const _rFinal=render;render=function(){_rFinal();reorder()};
+setInterval(reorder,400);}
+
+/* ===== v-layout-14: порядок блоків через CSS: поле → фішки (колода, дороги, армія) → гравці → дії → ресурси ===== */
+{const st=document.createElement('style');st.textContent=`#app{display:flex!important;flex-direction:column!important}#board{order:0!important}#ext{order:1!important}#score{order:2!important}#btns{order:3!important}#hand{order:4!important}#log{order:5!important}#msg{order:0!important}`;document.head.appendChild(st)}
 </script></body></html>
