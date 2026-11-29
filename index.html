@@ -1996,4 +1996,6 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* ===== v156 (src/game.js): старт гри з банком 19 карт кожного ресурсу (правила) ===== */
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
+/* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
+{const BUILD='збірка 29.11 01:50';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 </script></body></html>
