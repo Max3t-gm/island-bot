@@ -2031,14 +2031,21 @@ const _rRows=render;render=function(){_rRows();const b=document.getElementById('
   const rank=a=>{const t=(a.textContent||'');const i=want.findIndex(w=>t.includes(w));return i<0?99:i};
   const sorted=acts.slice().sort((x,y)=>rank(x)-rank(y));
   sorted.forEach(a=>{const i=rank(a);b.appendChild(a);
-    const row2=i>=5&&i<=7;
     a.style.setProperty('order','0','important');
-    a.style.setProperty('flex',row2?'0 0 calc(33.33% - 6px)':'0 0 calc(20% - 6px)','important');
-    a.style.setProperty('max-width',row2?'calc(33.33% - 6px)':'calc(20% - 6px)','important');
-    a.style.setProperty('width',row2?'calc(33.33% - 6px)':'calc(20% - 6px)','important');
+    a.style.setProperty('flex','0 0 calc(20% - 6px)','important');
+    a.style.setProperty('max-width','calc(20% - 6px)','important');
+    a.style.setProperty('width','calc(20% - 6px)','important');
+    a.style.setProperty('height','46px','important');
+    a.style.setProperty('min-height','46px','important');
+    a.style.setProperty('max-height','46px','important');
     a.style.setProperty('margin','0','important');
     a.style.setProperty('box-sizing','border-box','important');
-    a.style.setProperty('padding','8px 4px','important');
+    a.style.setProperty('padding','2px 3px','important');
+    a.style.setProperty('white-space','nowrap','important');
+    a.style.setProperty('overflow','hidden','important');
+    a.style.setProperty('font-size','12px','important');
+    a.style.setProperty('line-height','1.1','important');
+    a.querySelectorAll('img,svg').forEach(im=>{im.style.setProperty('width','14px','important');im.style.setProperty('height','14px','important')});
   });
 }}
 </script></body></html>
