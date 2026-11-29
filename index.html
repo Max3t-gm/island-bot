@@ -2032,9 +2032,9 @@ const _rRows=render;render=function(){_rRows();const b=document.getElementById('
   const sorted=acts.slice().sort((x,y)=>rank(x)-rank(y));
   sorted.forEach(a=>{const i=rank(a);b.appendChild(a);
     a.style.setProperty('order','0','important');
-    a.style.setProperty('flex','0 0 calc(20% - 6px)','important');
-    a.style.setProperty('max-width','calc(20% - 6px)','important');
-    a.style.setProperty('width','calc(20% - 6px)','important');
+    a.style.setProperty('flex','0 0 calc(25% - 6px)','important');
+    a.style.setProperty('max-width','calc(25% - 6px)','important');
+    a.style.setProperty('width','calc(25% - 6px)','important');
     a.style.setProperty('height','46px','important');
     a.style.setProperty('min-height','46px','important');
     a.style.setProperty('max-height','46px','important');
@@ -2052,4 +2052,14 @@ const _rRows=render;render=function(){_rRows();const b=document.getElementById('
 {const _rHandPos=render;render=function(){_rHandPos();const app=document.getElementById('app'),h=document.getElementById('hand'),sc=document.getElementById('score');if(app&&h&&sc&&h.parentNode===app&&h.nextElementSibling!==sc){app.insertBefore(h,sc)}};
 const st=document.createElement('style');st.textContent=`#btns .act img,#btns .act svg{width:12px!important;height:12px!important;max-width:12px!important;max-height:12px!important}`;document.head.appendChild(st);
 const _rBtnH=render;render=function(){_rBtnH();const b=document.getElementById('btns');if(!b)return;b.querySelectorAll(':scope > .act').forEach(a=>{a.style.setProperty('height','52px','important');a.style.setProperty('min-height','52px','important');a.style.setProperty('max-height','52px','important');a.querySelectorAll('img,svg').forEach(im=>{im.style.setProperty('width','12px','important');im.style.setProperty('height','12px','important')})})}}
+
+/* ===== v-layout-11: фішки (колода, монети, картки) — одразу під ресурсами, над вікнами гравців; кнопка «Кинути кубики» ширша; дії — 2 ряди по 4 на всю ширину ===== */
+{const _rExt=render;render=function(){_rExt();const h=document.getElementById('hand'),e=document.getElementById('ext');if(h&&e&&h.nextElementSibling!==e){h.parentNode.insertBefore(e,h.nextSibling)}const b=document.getElementById('btns');const r=b&&b.querySelector('[data-a="roll"]');if(r){[['width','auto'],['min-width','220px'],['max-width','none'],['flex','0 0 auto'],['padding','10px 28px'],['height','auto'],['max-height','none'],['min-height','52px']].forEach(([k,v])=>r.style.setProperty(k,v,'important'))}}}
+/* ===== v-layout-12: поле → фішки (колода) → вікна гравців → кнопки дій → ресурси внизу ===== */
+{const _rOrd=render;render=function(){_rOrd();const app=document.getElementById('app'),bd=document.getElementById('board'),sc=document.getElementById('score'),b=document.getElementById('btns'),e=document.getElementById('ext'),h=document.getElementById('hand');if(!app||!bd||!sc||!b||!h)return;
+  let ref=bd;
+  if(e){if(ref.nextElementSibling!==e)app.insertBefore(e,ref.nextSibling);ref=e}
+  if(ref.nextElementSibling!==sc)app.insertBefore(sc,ref.nextSibling);ref=sc;
+  if(ref.nextElementSibling!==b)app.insertBefore(b,ref.nextSibling);ref=b;
+  if(ref.nextElementSibling!==h)app.insertBefore(h,ref.nextSibling);}}
 </script></body></html>
