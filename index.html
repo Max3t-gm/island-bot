@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='30.11 05:40';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='30.11 05:55';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2145,4 +2145,14 @@ setInterval(()=>{const mg=document.getElementById('msg');if(!mg)return;
 
 /* ===== v-round-15: кнопка «Кинути кубики» знову на місці (без неї гра не йде); журнал — біля паузи; порожньої зони під полем немає ===== */
 {const st=document.createElement('style');st.textContent=`#msg{display:none!important}#logbtn{position:absolute!important;left:52px!important;top:0!important;right:auto!important;bottom:auto!important;flex:none!important;order:0!important;width:40px!important;height:40px!important;margin:0!important;z-index:5!important}`;document.head.appendChild(st);}
+/* ===== v-round-16: кнопка «Кинути кубики» — на ігровому полі, справа над колодою (без окремого блоку) ===== */
+{const st=document.createElement('style');st.textContent=`#rollfield{position:absolute;z-index:6;padding:8px 14px;border-radius:12px;border:2px solid #2c1f12;background:#6a4c2e;color:#f6ead2;font-size:15px;font-weight:700;box-shadow:0 3px 0 #1f160d;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;white-space:nowrap}#rollfield:active{transform:translateY(2px)}`;document.head.appendChild(st);
+const rf=document.createElement('button');rf.id='rollfield';rf.type='button';rf.textContent='🎲 Кинути кубики';rf.style.display='none';rf.onclick=()=>{if(window._rollBtn)window._rollBtn.click()};
+setInterval(()=>{const app=document.getElementById('app'),bd=document.getElementById('board'),ext=document.getElementById('ext');if(!app||!bd||!ext)return;
+  if(rf.parentNode!==app)app.appendChild(rf);
+  const rb=document.querySelector('#btns [data-a="roll"]');if(rb){window._rollBtn=rb;rb.style.display='none'}
+  rf.style.display=(rb&&bd.offsetParent!==null)?'block':'none';
+  const bottom=bd.offsetTop+bd.offsetHeight;
+  rf.style.right='10px';rf.style.top=Math.max(0,ext.offsetTop-rf.offsetHeight-12)+'px';
+},300);}
 </script></body></html>
