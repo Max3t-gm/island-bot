@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='30.11 04:40';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='30.11 05:25';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2124,7 +2124,7 @@ setInterval(()=>{const lb=document.getElementById('logbtn'),stt=document.getElem
 {const st=document.createElement('style');st.textContent=`#logbtn{position:absolute!important;left:52px!important;top:0!important;right:auto!important;bottom:auto!important;width:40px!important;height:40px!important;z-index:5;-webkit-tap-highlight-color:transparent;outline:none}#msg{background:transparent!important;background-color:transparent!important;background-image:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;-webkit-tap-highlight-color:transparent;outline:none}#msg:focus,#msg:active{outline:none!important;box-shadow:none!important;background-color:transparent!important}#msg .dieph{width:64px!important;height:64px!important;display:inline-block!important;background-image:url(${bl('0d1ce0b1a2c3d4e5f60718293a4b5c6d')})!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}`;document.head.appendChild(st);
 setInterval(()=>{const lb=document.getElementById('logbtn'),zm=document.getElementById('zm'),mg=document.getElementById('msg');
   const ext=document.getElementById('ext');if(lb&&ext&&lb.parentNode!==ext)ext.insertBefore(lb,ext.firstChild);
-  if(lb)lb.style.display='block';
+  if(lb&&!zm)lb.style.display='none';else if(lb)lb.style.display='block';
   if(mg){const kids=[...mg.children].filter(c=>c.id!=='rsum');if(kids.length===0){for(let i=0;i<2;i++){const d=document.createElement('div');d.className='dieph';mg.appendChild(d)}}}
 },300);}
 /* ===== v-round-8: кубики завжди видно — заливка й рамка, навіть якщо картинка ще не завантажилась ===== */
@@ -2132,19 +2132,14 @@ setInterval(()=>{const lb=document.getElementById('logbtn'),zm=document.getEleme
 
 /* ===== v-round-9: кнопка журналу — над колодою, зліва, в нижньому блоці ===== */
 {const st=document.createElement('style');st.textContent=`#ext{flex-wrap:wrap!important}#logbtn{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;flex:0 0 100%!important;width:40px!important;height:40px!important;margin:0 0 4px 0!important;order:-1!important}`;document.head.appendChild(st);}
-
-/* ===== v-round-11: ігрове поле нижче; кубики — окремий блок під полем (копія кубиків з гри, або два порожні); клік по ним кидає ===== */
-{const st=document.createElement('style');st.textContent=`#board{margin-top:60px!important}#msg{display:none!important}#dicebox{display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 0;order:1;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}#dicebox>*{width:64px!important;height:64px!important;display:inline-block!important;flex:0 0 auto}#dicebox svg,#dicebox img{width:64px!important;height:64px!important}#dicebox .dieph{background-color:#f7f1e3!important;border:3px solid #2c1f12!important;border-radius:12px!important;box-sizing:border-box!important;box-shadow:0 3px 0 #1f160d!important;background-image:url(${bl('0d1ce0b1a2c3d4e5f60718293a4b5c6d')})!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}`;document.head.appendChild(st);
-let lastHtml=null;
-setInterval(()=>{const app=document.getElementById('app'),bd=document.getElementById('board'),mg=document.getElementById('msg');if(!app||!bd)return;
-  let box=document.getElementById('dicebox');
-  if(!box){box=document.createElement('div');box.id='dicebox';box.onclick=()=>{if(window._rollBtn)window._rollBtn.click()};bd.insertAdjacentElement('afterend',box)}
-  if(box.previousElementSibling!==bd)bd.insertAdjacentElement('afterend',box);
-  const kids=mg?[...mg.children].filter(c=>c.id!=='rsum'&&c.className!=='dieph'):[];
-  const html=kids.map(k=>k.outerHTML).join('');
-  if(html!==lastHtml){lastHtml=html;box.innerHTML='';
-    if(kids.length){kids.forEach(k=>box.appendChild(k.cloneNode(true)))}
-    else{for(let i=0;i<2;i++){const d=document.createElement('div');d.className='dieph';box.appendChild(d)}}
-  }
+/* ===== v-round-12: поле не обрізається по висоті — видно всю карту ===== */
+{const st=document.createElement('style');st.textContent=`#board{max-height:none!important;height:auto!important;overflow:visible!important}`;document.head.appendChild(st);}
+/* ===== v-round-13: прибрано порожній блок під полем (зона кубиків тимчасово сховано) ===== */
+{const st=document.createElement('style');st.textContent=`#msg{display:none!important}`;document.head.appendChild(st);}
+/* ===== v-round-14: кубики повертаються в те саме місце — рівно 72px заввишки, без зайвого проміжку; клік по кубиках кидає ===== */
+{const st=document.createElement('style');st.textContent=`#msg{display:flex!important;justify-content:center!important;align-items:center!important;gap:14px!important;height:72px!important;min-height:72px!important;max-height:72px!important;padding:0!important;margin:0!important;background:transparent!important;color:transparent!important;font-size:0!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important;outline:none!important;overflow:visible!important}#msg>*:not(#rsum){width:60px!important;height:60px!important;min-width:60px!important;display:inline-block!important;opacity:1!important;visibility:visible!important}#msg .dieph{background-color:#f7f1e3!important;border:3px solid #2c1f12!important;border-radius:12px!important;box-sizing:border-box!important;box-shadow:0 3px 0 #1f160d!important;background-image:url(${bl('0d1ce0b1a2c3d4e5f60718293a4b5c6d')})!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}#msg svg,#msg img{width:60px!important;height:60px!important}`;document.head.appendChild(st);
+setInterval(()=>{const mg=document.getElementById('msg');if(!mg)return;
+  const dice=[...mg.children].filter(c=>c.id!=='rsum'&&(c.className==='dieph'||c.tagName==='svg'||c.tagName==='IMG'||c.tagName==='svg'||c.tagName==='DIV'));
+  if(dice.length===0){for(let i=0;i<2;i++){const d=document.createElement('div');d.className='dieph';mg.appendChild(d)}}
 },300);}
 </script></body></html>
