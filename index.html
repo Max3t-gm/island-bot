@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='30.11 05:25';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='30.11 05:40';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2087,7 +2087,7 @@ const msg=document.getElementById('msg');if(msg){msg.onclick=()=>{const r=docume
 const rollSum=()=>{const lg=document.getElementById('log');if(!lg)return null;const m=[...(lg.textContent||'').matchAll(/кидає\s*(\d+)/g)];return m.length?m[m.length-1][1]:null};
 setInterval(()=>{
   const r=document.querySelector('#btns [data-a="roll"]');
-  if(r){window._rollBtn=r;r.remove()}
+  if(r){window._rollBtn=r}
   const mg=document.getElementById('msg');
   if(mg){
     if(!mg.onclick)mg.onclick=()=>{if(window._rollBtn)window._rollBtn.click()};
@@ -2123,7 +2123,7 @@ setInterval(()=>{const lb=document.getElementById('logbtn'),stt=document.getElem
 /* ===== v-round-7: кнопка журналу — лише в грі, поруч із паузою (всередині блоку кнопок гри); блок кубиків — прозорий, кубики видно ===== */
 {const st=document.createElement('style');st.textContent=`#logbtn{position:absolute!important;left:52px!important;top:0!important;right:auto!important;bottom:auto!important;width:40px!important;height:40px!important;z-index:5;-webkit-tap-highlight-color:transparent;outline:none}#msg{background:transparent!important;background-color:transparent!important;background-image:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;-webkit-tap-highlight-color:transparent;outline:none}#msg:focus,#msg:active{outline:none!important;box-shadow:none!important;background-color:transparent!important}#msg .dieph{width:64px!important;height:64px!important;display:inline-block!important;background-image:url(${bl('0d1ce0b1a2c3d4e5f60718293a4b5c6d')})!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}`;document.head.appendChild(st);
 setInterval(()=>{const lb=document.getElementById('logbtn'),zm=document.getElementById('zm'),mg=document.getElementById('msg');
-  const ext=document.getElementById('ext');if(lb&&ext&&lb.parentNode!==ext)ext.insertBefore(lb,ext.firstChild);
+  if(lb&&zm&&lb.parentNode!==zm)zm.appendChild(lb);
   if(lb&&!zm)lb.style.display='none';else if(lb)lb.style.display='block';
   if(mg){const kids=[...mg.children].filter(c=>c.id!=='rsum');if(kids.length===0){for(let i=0;i<2;i++){const d=document.createElement('div');d.className='dieph';mg.appendChild(d)}}}
 },300);}
@@ -2142,4 +2142,7 @@ setInterval(()=>{const mg=document.getElementById('msg');if(!mg)return;
   const dice=[...mg.children].filter(c=>c.id!=='rsum'&&(c.className==='dieph'||c.tagName==='svg'||c.tagName==='IMG'||c.tagName==='svg'||c.tagName==='DIV'));
   if(dice.length===0){for(let i=0;i<2;i++){const d=document.createElement('div');d.className='dieph';mg.appendChild(d)}}
 },300);}
+
+/* ===== v-round-15: кнопка «Кинути кубики» знову на місці (без неї гра не йде); журнал — біля паузи; порожньої зони під полем немає ===== */
+{const st=document.createElement('style');st.textContent=`#msg{display:none!important}#logbtn{position:absolute!important;left:52px!important;top:0!important;right:auto!important;bottom:auto!important;flex:none!important;order:0!important;width:40px!important;height:40px!important;margin:0!important;z-index:5!important}`;document.head.appendChild(st);}
 </script></body></html>
