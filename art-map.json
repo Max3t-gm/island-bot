@@ -67,5 +67,7 @@
  "aefc06e44edd1b89509a2ec4ba6bef68": "f2_tile.webp",
  "c6e5bfe8e873a826b3a7214b420568f5": "f2_bot.webp",
  "10c0ffee0000000000000000000000ab": "log_btn.webp",
- "0d1ce0b1a2c3d4e5f60718293a4b5c6d": "dice_blank.webp"
+ "0d1ce0b1a2c3d4e5f60718293a4b5c6d": "dice_blank.webp",
+ "9a1e0c0ffee1234567890abcdef00001": "pause_btn.webp",
+ "9a1e0c0ffee1234567890abcdef00002": "reset_btn.webp"
 }
