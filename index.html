@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='30.11 04:12';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='30.11 04:31';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2123,8 +2123,13 @@ setInterval(()=>{const lb=document.getElementById('logbtn'),stt=document.getElem
 /* ===== v-round-7: кнопка журналу — лише в грі, поруч із паузою (всередині блоку кнопок гри); блок кубиків — прозорий, кубики видно ===== */
 {const st=document.createElement('style');st.textContent=`#logbtn{position:absolute!important;left:52px!important;top:0!important;right:auto!important;bottom:auto!important;width:40px!important;height:40px!important;z-index:5;-webkit-tap-highlight-color:transparent;outline:none}#msg{background:transparent!important;background-color:transparent!important;background-image:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;-webkit-tap-highlight-color:transparent;outline:none}#msg:focus,#msg:active{outline:none!important;box-shadow:none!important;background-color:transparent!important}#msg .dieph{width:64px!important;height:64px!important;display:inline-block!important;background-image:url(${bl('0d1ce0b1a2c3d4e5f60718293a4b5c6d')})!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}`;document.head.appendChild(st);
 setInterval(()=>{const lb=document.getElementById('logbtn'),zm=document.getElementById('zm'),mg=document.getElementById('msg');
-  if(lb&&zm&&lb.parentNode!==zm)zm.appendChild(lb);
+  const ext=document.getElementById('ext');if(lb&&ext&&lb.parentNode!==ext)ext.insertBefore(lb,ext.firstChild);
   if(lb&&!zm)lb.style.display='none';else if(lb)lb.style.display='block';
   if(mg){const kids=[...mg.children].filter(c=>c.id!=='rsum');if(kids.length===0){for(let i=0;i<2;i++){const d=document.createElement('div');d.className='dieph';mg.appendChild(d)}}}
 },300);}
+/* ===== v-round-8: кубики завжди видно — заливка й рамка, навіть якщо картинка ще не завантажилась ===== */
+{const st=document.createElement('style');st.textContent=`#msg .dieph{background-color:#f7f1e3!important;border:3px solid #2c1f12!important;border-radius:12px!important;box-sizing:border-box!important;box-shadow:0 3px 0 #1f160d!important;opacity:1!important;visibility:visible!important}#msg>*:not(#rsum){opacity:1!important;visibility:visible!important}`;document.head.appendChild(st);}
+
+/* ===== v-round-9: кнопка журналу — над колодою, зліва, в нижньому блоці ===== */
+{const st=document.createElement('style');st.textContent=`#ext{flex-wrap:wrap!important}#logbtn{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;flex:0 0 100%!important;width:40px!important;height:40px!important;margin:0 0 4px 0!important;order:-1!important}`;document.head.appendChild(st);}
 </script></body></html>
