@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='30.11 07:10';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='30.11 07:25';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2209,4 +2209,18 @@ setInterval(()=>{const l=document.getElementById('log');if(!l||!l.classList.cont
 /* ===== v-round-23: кнопки паузи і перезапуску — картинки з дерев'яним диском (як у журналу) ===== */
 {const pid='9a1e0c0ffee1234567890abcdef00001',rid='9a1e0c0ffee1234567890abcdef00002';
 const st=document.createElement('style');st.textContent=`#zm>button:nth-of-type(1),#zm>button:nth-of-type(2),#zm>.zb:nth-of-type(1),#zm>.zb:nth-of-type(2){background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;border:none!important;box-shadow:none!important;color:transparent!important;font-size:0!important;overflow:hidden!important;padding:0!important}#zm>button:nth-of-type(1),#zm>.zb:nth-of-type(1){background-image:url(${bl(pid)})!important}#zm>button:nth-of-type(2),#zm>.zb:nth-of-type(2){background-image:url(${bl(rid)})!important}#zm>button>*,#zm>.zb>*{opacity:0!important}`;document.head.appendChild(st);}
+/* ===== v-tg-1: ім'я і фото першого гравця — з Telegram (якщо гра відкрита в Telegram) ===== */
+{if(!window.Telegram){const sc=document.createElement('script');sc.src='https://telegram.org/js/telegram-web-app.js';document.head.appendChild(sc)}
+const tgUser=()=>{try{return window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){return null}};
+try{Telegram.WebApp.ready()}catch(e){}
+setInterval(()=>{const u=tgUser();if(!u)return;
+  if(typeof G!=='undefined'&&G&&G.P&&G.P[0]&&!G.P[0]._tg){G.P[0].name=(u.first_name||u.username||'Ти');G.P[0]._tg=1}
+  const card=document.querySelector('#score .p, #score > div');
+  if(card&&u.photo_url){
+    if(getComputedStyle(card).position==='static')card.style.position='relative';
+    let im=card.querySelector('img.tgava');
+    if(!im){im=document.createElement('img');im.className='tgava';im.src=u.photo_url;im.alt='';im.style.cssText='position:absolute;left:8px;top:8px;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #f6ead2;z-index:4;pointer-events:none';card.appendChild(im)}
+    else if(im.src!==u.photo_url)im.src=u.photo_url;
+  }
+},500);}
 </script></body></html>
