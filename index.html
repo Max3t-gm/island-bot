@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='30.11 03:52';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='30.11 03:58';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2109,4 +2109,8 @@ setInterval(()=>{const mg=document.getElementById('msg');if(!mg)return;
 },300);}
 /* ===== v-round-4: два кубики як раніше (показують випале), кубики — і є кнопка кидання; #rsum прибрано ===== */
 {const st=document.createElement('style');st.textContent=`#rsum{display:none!important}#msg{flex-direction:row!important;gap:12px!important;align-items:center!important}#msg>*:not(#rsum){display:inline-block!important}#msg svg,#msg img,#msg .die,#msg .dice{width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important}`;document.head.appendChild(st);}
+/* ===== v-round-5: кнопка журналу не видна в меню; кубики — пусті картинки, точки малює код; кубики нижче поля, над колодою і фішками ===== */
+{const did='0d1ce0b1a2c3d4e5f60718293a4b5c6d';
+const st=document.createElement('style');st.textContent=`#msg{position:relative!important;top:auto!important;right:auto!important;left:auto!important;transform:none!important;order:1!important;justify-content:center!important;width:100%!important;margin:0 auto!important;flex-direction:row!important;gap:14px!important;padding:6px 0!important;background:none!important;border:none!important;box-shadow:none!important}#ext{order:2!important}#score{order:3!important}#btns{order:4!important}#hand{order:5!important}#msg>*:not(#rsum){background-image:url(${bl('${did}')})!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:transparent!important}`;document.head.appendChild(st);
+setInterval(()=>{const lb=document.getElementById('logbtn'),bd=document.getElementById('board'),stt=document.getElementById('start');if(lb&&bd){const menu=stt&&getComputedStyle(stt).display!=='none';lb.style.display=(!menu&&bd.offsetParent!==null)?'block':'none'}},300);}
 </script></body></html>
