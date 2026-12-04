@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='04.12 12:10';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='04.12 12:30';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2282,4 +2282,17 @@ setInterval(()=>{const card=document.querySelector('#score .p, #score > div');if
     if(((round&&r.width>=18&&r.width<=70&&inLeft&&Math.abs(r.width-r.height)<4)||letterOnly)){el.style.setProperty('display','none','important')}
   });
 },400);}
+/* ===== v-tg-10: аватар з Telegram — поверх усього, у центрі золотої рамки; нік — на місці «Ти» ===== */
+{const tg=()=>{try{return window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){return null}};
+setInterval(()=>{const u=tg();if(!u)return;const nm=(u.first_name||u.username||'Ти');
+  const card=document.querySelector('#score .p, #score > div');if(!card)return;
+  if(getComputedStyle(card).position==='static')card.style.position='relative';
+  let av=card.querySelector('.tgav');
+  if(!av){av=document.createElement('div');av.className='tgav';card.appendChild(av)}
+  else if(av!==card.lastElementChild){card.appendChild(av)}
+  av.setAttribute('style','position:absolute!important;left:9px!important;top:-9px!important;width:28px!important;height:28px!important;box-sizing:border-box!important;border-radius:50%!important;border:2px solid #c9a24a!important;background:#2563eb center/cover no-repeat!important;color:#fff!important;font-size:13px!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:999!important;pointer-events:none!important;overflow:hidden!important;opacity:1!important;visibility:visible!important');
+  if(u.photo_url){av.style.setProperty('background-image',`url("${u.photo_url}")`,'important');av.textContent=''}
+  else{av.style.setProperty('background-image','none','important');av.textContent=nm.charAt(0).toUpperCase()}
+  const w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){if(t.nodeValue.trim()==='Ти')t.nodeValue=t.nodeValue.replace('Ти',nm)}
+},300);}
 </script></body></html>
