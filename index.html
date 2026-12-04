@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='30.11 07:40';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='01.12 09:10';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2237,5 +2237,21 @@ setInterval(()=>{const u=tgUser();if(!u)return;
   av.style.cssText='position:absolute;left:7px;top:4px;width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
   if(u.photo_url){av.style.backgroundImage=`url("${u.photo_url}")`;av.textContent=''}
   else{av.style.backgroundImage='none';av.textContent=nm.charAt(0).toUpperCase()}
+},500);}
+/* ===== v-tg-3: старий великий аватар першого гравця — прибрано; наш аватар на його місці й того ж розміру; ім'я на картці — з Telegram ===== */
+{const tgUser=()=>{try{return window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){return null}};
+setInterval(()=>{const u=tgUser();if(!u)return;
+  const nm=(u.first_name||u.username||'Ти');
+  const card=document.querySelector('#score .p, #score > div');if(!card)return;
+  if(getComputedStyle(card).position==='static')card.style.position='relative';
+  const cr=card.getBoundingClientRect();
+  [...card.children].forEach(ch=>{if(ch.classList.contains('tgav'))return;const r=ch.getBoundingClientRect();if(r.width>=36&&r.height>=36&&r.width<=60){ch.style.setProperty('display','none','important')}});
+  let av=card.querySelector('.tgav');
+  if(!av){av=document.createElement('div');av.className='tgav';card.appendChild(av)}
+  av.style.cssText='position:absolute;left:7px;top:7px;width:42px;height:42px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
+  if(u.photo_url){av.style.backgroundImage=`url("${u.photo_url}")`;av.textContent=''}
+  else{av.style.backgroundImage='none';av.textContent=nm.charAt(0).toUpperCase()}
+  const walker=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);let t;
+  while((t=walker.nextNode())){if(t.nodeValue.trim()==='Ти'){t.nodeValue=t.nodeValue.replace('Ти',nm)}}
 },500);}
 </script></body></html>
