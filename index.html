@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='27.12 10:20';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='28.12 10:55';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2295,4 +2295,8 @@ setInterval(()=>{const u=tg();if(!u)return;const nm=(u.first_name||u.username||'
   else{av.style.setProperty('background-image','none','important');av.textContent=nm.charAt(0).toUpperCase()}
   const w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){if(t.nodeValue.trim()==='Ти')t.nodeValue=t.nodeValue.replace('Ти',nm)}
 },300);}
+/* ===== v-tg-11: аватар першого гравця — розмір як у решти (28px) ===== */
+{const st=document.createElement('style');st.textContent=`#score .pl i{width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;min-height:28px!important;max-height:28px!important;font-size:13px!important;line-height:28px!important}`;document.head.appendChild(st);}
+/* ===== v-tg-12: аватар першого гравця — стоїть так само, як у ботів (у золотій рамці) ===== */
+{const st=document.createElement('style');st.textContent=`#score .pl{position:relative!important}#score .pl i{position:absolute!important;left:8px!important;top:20px!important;margin:0!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;min-height:28px!important;max-height:28px!important;font-size:13px!important;line-height:28px!important;z-index:5!important}`;document.head.appendChild(st);}
 </script></body></html>
