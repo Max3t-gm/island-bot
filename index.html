@@ -1132,7 +1132,7 @@ const face=n=>{const P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[
 const _roll=roll;roll=async function(){G.an=1;return _roll()};
 $('#log').insertAdjacentHTML('beforebegin',`<details id='prices'><summary>📜 Що скільки коштує</summary><div>🛣️ Дорога: ${ci(RULES.cost.road)}</div><div>🏠 Поселення (1★): ${ci(RULES.cost.settle)}</div><div>🏙️ Місто (2★): ${ci(RULES.cost.city)}</div><div>🔁 Банк: ${RULES.bank} однакових → 1 (з портом дешевше: 3:1 або 2:1)</div><div>🎯 Перемога: ${RULES.win}★. Червоні 6 і 8 випадають найчастіше (крапки = шанс)</div></details>`);
 function render(){const B=G.B,cur=G.cur,C=RULES.cost,me=G.P[0],an=G.an;G.an=0;
-$('#score').innerHTML=G.P.map((p,i)=>`<div class='pl${i==cur?' on':''}' style='--c:${p.col}'><i>${p.name[0]}</i><b>${p.name}</b><span>★ ${i==0?fullVP(i):vp(i)}/${RULES.win}</span><span>🃏 ${cnt(i)}</span></div>`).join('');
+$('#score').innerHTML=G.P.map((p,i)=>`<div class='pl${i==cur?' on':''}' style='--c:${p.col}'><i${p.tgPhoto?` style="background:url('${p.tgPhoto}') center/cover no-repeat;color:transparent"`:''}>${p.name[0]}</i><b>${p.name}</b><span>★ ${i==0?fullVP(i):vp(i)}/${RULES.win}</span><span>🃏 ${cnt(i)}</span></div>`).join('');
 let hV=[],hE=[],hH=0;if(cur==0){if(G.phase=='setup'){G.sub=='v'?hV=legalV(0,1):hE=legalE(0,1)}else if(G.phase=='robber')hH=1;else if(G.phase=='main'){if(G.mode=='road')hE=legalE(0);if(G.mode=='settle')hV=legalV(0);if(G.mode=='city')hV=myCities(0)}}
 let s=`<defs><filter id='sh' x='-30%' y='-30%' width='160%' height='160%'><feDropShadow dx='0' dy='1.5' stdDeviation='1.5' flood-opacity='.5'/></filter><filter id='tx' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .25 0 0 0 0 .17 0 0 0 0 .08 1.2 0 0 0 -.45'/><feComposite in2='SourceGraphic' operator='in'/></filter><radialGradient id='sea' cx='.5' cy='.5' r='.7'><stop offset='0' stop-color='#4fb3d9'/><stop offset='1' stop-color='#1c6a96'/></radialGradient><radialGradient id='tk'><stop offset='0' stop-color='#fffaf0'/><stop offset='1' stop-color='#e3cf9e'/></radialGradient>${RULES.terrain.map(t=>`<radialGradient id='g-${t[0]}'><stop offset='0' stop-color='${shade(t[3],1.12)}'/><stop offset='1' stop-color='${shade(t[3],.8)}'/></radialGradient>`).join('')}</defs><rect x='-420' y='-360' width='840' height='720' fill='url(#sea)'/>`;
 B.hexes.forEach((h,i)=>{const X=+h.x.toFixed(1),Y=+h.y.toFixed(1),t=RULES.terrain.find(q=>q[3]==h.col)[0],pts=h.v.map(v=>B.verts[v].x.toFixed(1)+','+B.verts[v].y.toFixed(1)).join(' ');
@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='04.12 12:30';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='27.12 10:20';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2234,21 +2234,21 @@ setInterval(()=>{const u=tgUser();if(!u)return;
   if(getComputedStyle(card).position==='static')card.style.position='relative';
   let av=card.querySelector('.tgav');
   if(!av){av=document.createElement('div');av.className='tgav';card.appendChild(av)}
-  av.style.cssText='position:absolute;left:7px;top:4px;width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
+  if(0)av.style.cssText='position:absolute;left:7px;top:4px;width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
   if(u.photo_url){av.style.backgroundImage=`url("${u.photo_url}")`;av.textContent=''}
   else{av.style.backgroundImage='none';av.textContent=nm.charAt(0).toUpperCase()}
 },500);}
 /* ===== v-tg-3: старий великий аватар першого гравця — прибрано; наш аватар на його місці й того ж розміру; ім'я на картці — з Telegram ===== */
 {const tgUser=()=>{try{return window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){return null}};
 setInterval(()=>{const u=tgUser();if(!u)return;
-  const nm=(u.first_name||u.username||'Ти');
+  const nm=(u.first_name||u.username||'Ти');if(typeof G!=='undefined'&&G&&G.P&&G.P[0]){G.P[0].tgPhoto=u.photo_url||'';if(G.P[0].name!==nm)G.P[0].name=nm}
   const card=document.querySelector('#score .p, #score > div');if(!card)return;
   if(getComputedStyle(card).position==='static')card.style.position='relative';
   const cr=card.getBoundingClientRect();
-  [...card.children].forEach(ch=>{if(ch.classList.contains('tgav'))return;const r=ch.getBoundingClientRect();if(r.width>=36&&r.height>=36&&r.width<=60){ch.style.setProperty('display','none','important')}});
+  [...card.children].forEach(ch=>{if(ch.classList.contains('tgav'))return;const r=ch.getBoundingClientRect();if(r.width>=36&&r.height>=36&&r.width<=60){void 0}});
   let av=card.querySelector('.tgav');
   if(!av){av=document.createElement('div');av.className='tgav';card.appendChild(av)}
-  av.style.cssText='position:absolute;left:7px;top:7px;width:42px;height:42px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
+  if(0)av.style.cssText='position:absolute;left:7px;top:7px;width:42px;height:42px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
   if(u.photo_url){av.style.backgroundImage=`url("${u.photo_url}")`;av.textContent=''}
   else{av.style.backgroundImage='none';av.textContent=nm.charAt(0).toUpperCase()}
   const walker=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);let t;
@@ -2263,7 +2263,7 @@ setInterval(()=>{const card=document.querySelector('#score .p, #score > div');if
     const round=(cs.borderTopLeftRadius||'').includes('%')||parseFloat(cs.borderTopLeftRadius)>=r.width/2-1;
     const sized=r.width>=18&&r.width<=60&&Math.abs(r.width-r.height)<3;
     const onlyLetter=ch.childElementCount===0&&(ch.textContent||'').trim().length===1&&r.width<=60;
-    if((round&&sized)||onlyLetter){ch.style.setProperty('display','none','important')}
+    if((round&&sized)||onlyLetter){void 0}
   });
 },400);}
 /* ===== v-tg-6: аватар — по центру золотої рамки першої картки ===== */
@@ -2279,7 +2279,7 @@ setInterval(()=>{const card=document.querySelector('#score .p, #score > div');if
     const round=rad.includes('%')||parseFloat(rad)>=r.width/2-1;
     const inLeft=(r.left-cr.left)<90;
     const letterOnly=el.childElementCount===0&&(el.textContent||'').trim().length===1&&(r.left-cr.left)<90;
-    if(((round&&r.width>=18&&r.width<=70&&inLeft&&Math.abs(r.width-r.height)<4)||letterOnly)){el.style.setProperty('display','none','important')}
+    if(((round&&r.width>=18&&r.width<=70&&inLeft&&Math.abs(r.width-r.height)<4)||letterOnly)){void 0}
   });
 },400);}
 /* ===== v-tg-10: аватар з Telegram — поверх усього, у центрі золотої рамки; нік — на місці «Ти» ===== */
@@ -2289,8 +2289,8 @@ setInterval(()=>{const u=tg();if(!u)return;const nm=(u.first_name||u.username||'
   if(getComputedStyle(card).position==='static')card.style.position='relative';
   let av=card.querySelector('.tgav');
   if(!av){av=document.createElement('div');av.className='tgav';card.appendChild(av)}
-  else if(av!==card.lastElementChild){card.appendChild(av)}
-  av.setAttribute('style','position:absolute!important;left:9px!important;top:-9px!important;width:28px!important;height:28px!important;box-sizing:border-box!important;border-radius:50%!important;border:2px solid #c9a24a!important;background:#2563eb center/cover no-repeat!important;color:#fff!important;font-size:13px!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:999!important;pointer-events:none!important;overflow:hidden!important;opacity:1!important;visibility:visible!important');
+  
+  av.setAttribute('style','position:absolute!important;left:9px!important;top:-9px!important;width:28px!important;height:28px!important;box-sizing:border-box!important;border-radius:50%!important;border:2px solid #c9a24a!important;background:#2563eb center/cover no-repeat!important;color:#fff!important;font-size:13px!important;font-weight:700!important;display:none!important;align-items:center!important;justify-content:center!important;z-index:999!important;pointer-events:none!important;overflow:hidden!important;opacity:1!important;visibility:visible!important');
   if(u.photo_url){av.style.setProperty('background-image',`url("${u.photo_url}")`,'important');av.textContent=''}
   else{av.style.setProperty('background-image','none','important');av.textContent=nm.charAt(0).toUpperCase()}
   const w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){if(t.nodeValue.trim()==='Ти')t.nodeValue=t.nodeValue.replace('Ти',nm)}
