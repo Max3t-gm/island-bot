@@ -1997,7 +1997,7 @@ TKEYS.sort((a,b)=>b.length-a.length);
 /* Перший показ головного меню — після того, як визначені всі константи й перевизначення. */
 menu('main');
 /* ===== build-мітка: маленький напис у правому нижньому куті, щоб бачити, яка версія відкрита ===== */
-{const BUILD='28.12 13:00';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
+{const BUILD='28.12 23:55';document.body.insertAdjacentHTML('beforeend',`<div id='buildtag' style='position:fixed;right:4px;bottom:2px;font-size:10px;opacity:.55;color:#f6ead2;z-index:9999;pointer-events:none'>${BUILD}</div>`);}
 /* ===== v-layout: банер ходу — зверху між паузою і перезапуском (менший); кнопки «Кинути кубики» / «Кінець ходу» — на місці банера ===== */
 {const st=document.createElement('style');st.textContent=`#app{position:relative}#msg{position:absolute!important;top:14px;left:50%;transform:translateX(-50%);width:min(240px,calc(100vw - 150px))!important;min-height:0!important;font-size:13px!important;line-height:1.2!important;padding:8px 10px!important;z-index:40;text-align:center;box-sizing:border-box}`;document.head.appendChild(st);
 const _rLayout=render;render=function(){_rLayout();const app=document.getElementById('app'),b=document.getElementById('btns'),h=document.getElementById('hand');if(app&&b&&h&&b.nextElementSibling!==h&&h.previousElementSibling!==b)h.parentNode.insertBefore(b,h)}}
@@ -2101,12 +2101,7 @@ setInterval(()=>{
 /* ===== v-round-3: кубики — один кубик з сумою випавшого; клік по ньому кидає, число видно на самому кубику ===== */
 {const st=document.createElement('style');st.textContent=`#msg>*:not(#rsum){display:none!important}#rsum{display:flex!important;align-items:center;justify-content:center;width:64px!important;height:64px!important;box-sizing:border-box;border-radius:12px;background:#f7f1e3;border:3px solid #2c1f12;box-shadow:0 3px 0 #1f160d,0 0 6px rgba(0,0,0,.35);color:#2c1f12!important;font-size:30px!important;font-weight:800;line-height:1!important;text-shadow:none!important;cursor:pointer;user-select:none}`;document.head.appendChild(st);
 const old=document.getElementById('msg');
-setInterval(()=>{const mg=document.getElementById('msg');if(!mg)return;
-  if(!mg.onclick)mg.onclick=()=>{if(window._rollBtn)window._rollBtn.click()};
-  let b=mg.querySelector('#rsum');if(!b){b=document.createElement('div');b.id='rsum';mg.appendChild(b)}
-  const lg=document.getElementById('log');let v=null;if(lg){const m=[...(lg.textContent||'').matchAll(/кидає\s*(\d+)/g)];if(m.length)v=m[m.length-1][1]}
-  if(b.textContent!==(v||'?'))b.textContent=v||'?';
-},1000);}
+void 0}
 /* ===== v-round-4: два кубики як раніше (показують випале), кубики — і є кнопка кидання; #rsum прибрано ===== */
 {const st=document.createElement('style');st.textContent=`#rsum{display:none!important}#msg{flex-direction:row!important;gap:12px!important;align-items:center!important}#msg>*:not(#rsum){display:inline-block!important}#msg svg,#msg img,#msg .die,#msg .dice{width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important}`;document.head.appendChild(st);}
 /* ===== v-round-5: кнопка журналу не видна в меню; кубики — пусті картинки, точки малює код; кубики нижче поля, над колодою і фішками ===== */
@@ -2245,7 +2240,7 @@ setInterval(()=>{const u=tgUser();if(!u)return;
   const card=document.querySelector('#score .p, #score > div');if(!card)return;
   if(getComputedStyle(card).position==='static')card.style.position='relative';
   const cr=card.getBoundingClientRect();
-  [...card.children].forEach(ch=>{if(ch.classList.contains('tgav'))return;const r=ch.getBoundingClientRect();if(r.width>=36&&r.height>=36&&r.width<=60){void 0}});
+  [...card.children].forEach(ch=>{if(ch.classList.contains('tgav'))return;const r=ch.getBoundingClientRect();if(r.width>=36&&r.height>=36&&r.width<=60){}});
   let av=card.querySelector('.tgav');
   if(!av){av=document.createElement('div');av.className='tgav';card.appendChild(av)}
   if(0)av.style.cssText='position:absolute;left:7px;top:7px;width:42px;height:42px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
@@ -2258,14 +2253,7 @@ setInterval(()=>{const u=tgUser();if(!u)return;
 {const st=document.createElement('style');st.textContent=`#score .tgav,.tgav{width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;left:6px!important;top:7px!important;font-size:13px!important;border-width:2px!important}`;document.head.appendChild(st);}
 /* ===== v-tg-5: аватар по центру старого місця (28px); синій стандартний кружок «Ти» — прибрано ===== */
 {const st=document.createElement('style');st.textContent=`.tgav{left:14px!important;top:14px!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important}`;document.head.appendChild(st);
-setInterval(()=>{const card=document.querySelector('#score .p, #score > div');if(!card)return;
-  [...card.children].forEach(ch=>{if(ch.classList.contains('tgav'))return;const cs=getComputedStyle(ch);const r=ch.getBoundingClientRect();
-    const round=(cs.borderTopLeftRadius||'').includes('%')||parseFloat(cs.borderTopLeftRadius)>=r.width/2-1;
-    const sized=r.width>=18&&r.width<=60&&Math.abs(r.width-r.height)<3;
-    const onlyLetter=ch.childElementCount===0&&(ch.textContent||'').trim().length===1&&r.width<=60;
-    if((round&&sized)||onlyLetter){void 0}
-  });
-},1000);}
+void 0}
 /* ===== v-tg-6: аватар — по центру золотої рамки першої картки ===== */
 {const st=document.createElement('style');st.textContent=`.tgav{left:3px!important;top:4px!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important}`;document.head.appendChild(st);}
 /* ===== v-tg-7: аватар — трохи правіше і нижче ===== */
@@ -2279,7 +2267,7 @@ setInterval(()=>{const card=document.querySelector('#score .p, #score > div');if
     const round=rad.includes('%')||parseFloat(rad)>=r.width/2-1;
     const inLeft=(r.left-cr.left)<90;
     const letterOnly=el.childElementCount===0&&(el.textContent||'').trim().length===1&&(r.left-cr.left)<90;
-    if(((round&&r.width>=18&&r.width<=70&&inLeft&&Math.abs(r.width-r.height)<4)||letterOnly)){void 0}
+    if(((round&&r.width>=18&&r.width<=70&&inLeft&&Math.abs(r.width-r.height)<4)||letterOnly)){}
   });
 },1000);}
 /* ===== v-tg-10: аватар з Telegram — поверх усього, у центрі золотої рамки; нік — на місці «Ти» ===== */
@@ -2301,7 +2289,7 @@ setInterval(()=>{const u=tg();if(!u)return;const nm=(u.first_name||u.username||'
 /* ===== v-tg-14: аватар першого гравця прибрано повністю — лишається порожня рамка ===== */
 {const st=document.createElement('style');st.textContent=`#score .pl:first-child i{display:none!important}`;document.head.appendChild(st);}
 /* ===== v-tg-15: аватар першого гравця — прибираємо повністю (через JS, бо селектор :first-child не спрацьовував) ===== */
-{}
+{setInterval(()=>{document.querySelectorAll('#score i').forEach(i=>{if(!i.querySelector('img')&&(i.textContent||'').trim().length===1)i.remove()});},200);}
 /* ===== v-tg-16: буквена аватарка без картинки (зелена «M») — прибрана стилями, незалежно від того, коли вона перемальовується ===== */
 {const st=document.createElement('style');st.textContent=`#score i:not(:has(img)):not([style]){width:0!important;height:0!important;min-width:0!important;min-height:0!important;max-width:0!important;max-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;overflow:hidden!important;display:block!important}`;document.head.appendChild(st);}
 </script></body></html>
