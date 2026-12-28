@@ -2204,92 +2204,12 @@ setInterval(()=>{const l=document.getElementById('log');if(!l||!l.classList.cont
 /* ===== v-round-23: кнопки паузи і перезапуску — картинки з дерев'яним диском (як у журналу) ===== */
 {const pid='9a1e0c0ffee1234567890abcdef00001',rid='9a1e0c0ffee1234567890abcdef00002';
 const st=document.createElement('style');st.textContent=`#zm>button:nth-of-type(1),#zm>button:nth-of-type(2),#zm>.zb:nth-of-type(1),#zm>.zb:nth-of-type(2){background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;border:none!important;box-shadow:none!important;color:transparent!important;font-size:0!important;overflow:hidden!important;padding:0!important}#zm>button:nth-of-type(1),#zm>.zb:nth-of-type(1){background-image:url(${bl(pid)})!important}#zm>button:nth-of-type(2),#zm>.zb:nth-of-type(2){background-image:url(${bl(rid)})!important}#zm>button>*,#zm>.zb>*{opacity:0!important}`;document.head.appendChild(st);}
-/* ===== v-tg-1: ім'я і фото першого гравця — з Telegram (якщо гра відкрита в Telegram) ===== */
-{if(!window.Telegram){const sc=document.createElement('script');sc.src='https://telegram.org/js/telegram-web-app.js';document.head.appendChild(sc)}
+</script><script>/* ===== Аватар і нік першого гравця з Telegram (окремий файл) ===== */
+{const st=document.createElement('style');st.textContent=`#score .pl:first-child i{width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;min-height:28px!important;max-height:28px!important;position:absolute!important;left:8px!important;top:19px!important;margin:0!important;z-index:5!important}#score .pl:first-child{position:relative!important}#score .pl:first-child i:not([style]){display:none!important}`;document.head.appendChild(st);
 const tgUser=()=>{try{return window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){return null}};
-try{Telegram.WebApp.ready()}catch(e){}
-setInterval(()=>{const u=tgUser();if(!u)return;
-  if(typeof G!=='undefined'&&G&&G.P&&G.P[0]&&!G.P[0]._tg){G.P[0].name=(u.first_name||u.username||'Ти');G.P[0]._tg=1}
-  const card=document.querySelector('#score .p, #score > div');
-  if(card&&u.photo_url){
-    if(getComputedStyle(card).position==='static')card.style.position='relative';
-    let im=card.querySelector('img.tgava');
-    if(!im){im=document.createElement('img');im.className='tgava';im.src=u.photo_url;im.alt='';im.style.cssText='position:absolute;left:8px;top:8px;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #f6ead2;z-index:4;pointer-events:none';card.appendChild(im)}
-    else if(im.src!==u.photo_url)im.src=u.photo_url;
-  }
-},1000);}
-/* ===== v-tg-2: аватар першого гравця — як решта (кругла рамка), ім'я з Telegram на картці ===== */
-{const tgUser=()=>{try{return window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){return null}};
-let named='';
-setInterval(()=>{const u=tgUser();if(!u)return;
-  const nm=(u.first_name||u.username||'Ти');
-  if(typeof G!=='undefined'&&G&&G.P&&G.P[0]&&G.P[0].name!==nm){G.P[0].name=nm;if(named!==nm){named=nm;try{render()}catch(e){}}}
-  const card=document.querySelector('#score .p, #score > div');
-  if(!card)return;
-  if(getComputedStyle(card).position==='static')card.style.position='relative';
-  let av=card.querySelector('.tgav');
-  if(!av){av=document.createElement('div');av.className='tgav';card.appendChild(av)}
-  if(0)av.style.cssText='position:absolute;left:7px;top:4px;width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
-  if(u.photo_url){av.style.backgroundImage=`url("${u.photo_url}")`;av.textContent=''}
-  else{av.style.backgroundImage='none';av.textContent=nm.charAt(0).toUpperCase()}
-},1000);}
-/* ===== v-tg-3: старий великий аватар першого гравця — прибрано; наш аватар на його місці й того ж розміру; ім'я на картці — з Telegram ===== */
-{const tgUser=()=>{try{return window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){return null}};
-setInterval(()=>{const u=tgUser();if(!u)return;
-  const nm=(u.first_name||u.username||'Ти');if(typeof G!=='undefined'&&G&&G.P&&G.P[0]){G.P[0].tgPhoto=u.photo_url||'';if(G.P[0].name!==nm)G.P[0].name=nm}
-  const card=document.querySelector('#score .p, #score > div');if(!card)return;
-  if(getComputedStyle(card).position==='static')card.style.position='relative';
-  const cr=card.getBoundingClientRect();
-  [...card.children].forEach(ch=>{if(ch.classList.contains('tgav'))return;const r=ch.getBoundingClientRect();if(r.width>=36&&r.height>=36&&r.width<=60){}});
-  let av=card.querySelector('.tgav');
-  if(!av){av=document.createElement('div');av.className='tgav';card.appendChild(av)}
-  if(0)av.style.cssText='position:absolute;left:7px;top:7px;width:42px;height:42px;box-sizing:border-box;border-radius:50%;border:2px solid #c9a24a;background:#2563eb center/cover no-repeat;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;overflow:hidden';
-  if(u.photo_url){av.style.backgroundImage=`url("${u.photo_url}")`;av.textContent=''}
-  else{av.style.backgroundImage='none';av.textContent=nm.charAt(0).toUpperCase()}
-  const walker=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);let t;
-  while((t=walker.nextNode())){if(t.nodeValue.trim()==='Ти'){t.nodeValue=t.nodeValue.replace('Ти',nm)}}
-},1000);}
-/* ===== v-tg-4: аватар першого гравця — того самого розміру, що в решти (28px) ===== */
-{const st=document.createElement('style');st.textContent=`#score .tgav,.tgav{width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;left:6px!important;top:7px!important;font-size:13px!important;border-width:2px!important}`;document.head.appendChild(st);}
-/* ===== v-tg-5: аватар по центру старого місця (28px); синій стандартний кружок «Ти» — прибрано ===== */
-{const st=document.createElement('style');st.textContent=`.tgav{left:14px!important;top:14px!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important}`;document.head.appendChild(st);
-void 0}
-/* ===== v-tg-6: аватар — по центру золотої рамки першої картки ===== */
-{const st=document.createElement('style');st.textContent=`.tgav{left:3px!important;top:4px!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important}`;document.head.appendChild(st);}
-/* ===== v-tg-7: аватар — трохи правіше і нижче ===== */
-{const st=document.createElement('style');st.textContent=`.tgav{left:10px!important;top:11px!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important}`;document.head.appendChild(st);}
-/* ===== v-tg-8: аватар — у тому самому місці, що портрети інших гравців (центр як у решти) ===== */
-{const st=document.createElement('style');st.textContent=`.tgav{left:9px!important;top:-9px!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important}`;document.head.appendChild(st);}
-/* ===== v-tg-9: прибираємо стандартний зелений аватар з буквою на першій картці (він перекривав наш) ===== */
-{setInterval(()=>{const card=document.querySelector('#score .p, #score > div');if(!card)return;const cr=card.getBoundingClientRect();
-  card.querySelectorAll('*').forEach(el=>{if(el.classList.contains('tgav')||el.closest('.tgav'))return;const r=el.getBoundingClientRect();if(!r.width)return;
-    const cs=getComputedStyle(el);const rad=cs.borderTopLeftRadius||'';
-    const round=rad.includes('%')||parseFloat(rad)>=r.width/2-1;
-    const inLeft=(r.left-cr.left)<90;
-    const letterOnly=el.childElementCount===0&&(el.textContent||'').trim().length===1&&(r.left-cr.left)<90;
-    if(((round&&r.width>=18&&r.width<=70&&inLeft&&Math.abs(r.width-r.height)<4)||letterOnly)){}
-  });
-},1000);}
-/* ===== v-tg-10: аватар з Telegram — поверх усього, у центрі золотої рамки; нік — на місці «Ти» ===== */
-{const tg=()=>{try{return window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user||null}catch(e){return null}};
-setInterval(()=>{const u=tg();if(!u)return;const nm=(u.first_name||u.username||'Ти');
-  const card=document.querySelector('#score .p, #score > div');if(!card)return;
-  if(getComputedStyle(card).position==='static')card.style.position='relative';
-  let av=card.querySelector('.tgav');
-  if(!av){av=document.createElement('div');av.className='tgav'}
-  
-  av.setAttribute('style','position:absolute!important;left:9px!important;top:-9px!important;width:28px!important;height:28px!important;box-sizing:border-box!important;border-radius:50%!important;border:2px solid #c9a24a!important;background:#2563eb center/cover no-repeat!important;color:#fff!important;font-size:13px!important;font-weight:700!important;display:none!important;align-items:center!important;justify-content:center!important;z-index:999!important;pointer-events:none!important;overflow:hidden!important;opacity:1!important;visibility:visible!important');
-  if(u.photo_url){av.style.setProperty('background-image',`url("${u.photo_url}")`,'important');av.textContent=''}
-  else{av.style.setProperty('background-image','none','important');av.textContent=nm.charAt(0).toUpperCase()}
+setInterval(()=>{const u=tgUser();if(!u)return;const nm=(u.first_name||u.username||'Ти');
+  if(typeof G!=='undefined'&&G&&G.P&&G.P[0]){G.P[0].tgPhoto=u.photo_url||'';if(G.P[0].name!==nm)G.P[0].name=nm}
+  const card=document.querySelector('#score .pl:first-child');if(!card)return;
   const w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){if(t.nodeValue.trim()==='Ти')t.nodeValue=t.nodeValue.replace('Ти',nm)}
 },1000);}
-
-/* ===== v-tg-13: аватар першого гравця — як у ботів (позиція відносно рамки); наш накладений аватар прибрано ===== */
-{const st=document.createElement('style');st.textContent=`#score .pl:first-child{position:relative!important}#score .pl:first-child i{position:absolute!important;left:8px!important;top:19px!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;min-height:28px!important;max-height:28px!important;margin:0!important;font-size:13px!important;line-height:28px!important;z-index:5!important}`;document.head.appendChild(st);}
-/* ===== v-tg-14: аватар першого гравця прибрано повністю — лишається порожня рамка ===== */
-{const st=document.createElement('style');st.textContent=`#score .pl:first-child i{display:none!important}`;document.head.appendChild(st);}
-/* ===== v-tg-15: аватар першого гравця — прибираємо повністю (через JS, бо селектор :first-child не спрацьовував) ===== */
-{setInterval(()=>{document.querySelectorAll('#score i').forEach(i=>{if(!i.querySelector('img')&&(i.textContent||'').trim().length===1)i.remove()});},200);}
-/* ===== v-tg-16: буквена аватарка без картинки (зелена «M») — прибрана стилями, незалежно від того, коли вона перемальовується ===== */
-{const st=document.createElement('style');st.textContent=`#score i:not(:has(img)):not([style]){width:0!important;height:0!important;min-width:0!important;min-height:0!important;max-width:0!important;max-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;overflow:hidden!important;display:block!important}`;document.head.appendChild(st);}
 </script></body></html>
